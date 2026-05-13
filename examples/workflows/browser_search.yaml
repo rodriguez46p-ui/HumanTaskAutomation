@@ -1,0 +1,50 @@
+# Open DuckDuckGo, search for a query, and snapshot the results.
+#
+# Backend: playwright (real browser DOM + a11y tree).
+# Risk:    moderate - sends a network request; no logins or destructive ops.
+
+title: "Browser demo: DuckDuckGo search"
+description: "Open DuckDuckGo, search for '3D Slicer scripted module', and snapshot the results."
+require_backend: playwright
+notes:
+  - "Uses DuckDuckGo to avoid login walls and consent banners."
+  - "Selectors are CSS - durable across cosmetic redesigns of the search page."
+
+steps:
+  - name: open_duckduckgo
+    action: open_url
+    risk: moderate
+    params:
+      url: "https://duckduckgo.com/"
+
+  - name: focus_search_box
+    action: find_and_click
+    target: "css=input[name='q']"
+    retries: 3
+
+  - name: type_query
+    action: type
+    params:
+      text: "3D Slicer scripted module"
+
+  - name: submit
+    action: press
+    params:
+      key: "Enter"
+
+  - name: wait_results
+    action: sleep
+    params:
+      seconds: 2.0
+
+  - name: snapshot
+    action: screenshot
+    params:
+      caption: "search_results"
+
+  - name: verify_results_loaded
+    action: verify_text
+    params:
+      expected: "Slicer"
+      case_sensitive: false
+    retries: 2

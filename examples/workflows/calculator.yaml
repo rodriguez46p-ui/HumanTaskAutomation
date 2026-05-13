@@ -1,0 +1,78 @@
+# Open the Windows Calculator and compute 12 * 34 + 5.
+#
+# Targets the Windows 10/11 Calculator UWP app, whose buttons have stable
+# AutomationId values (num1Button, plusButton, etc.). This is durable
+# against window-size / theme changes - much better than pixel coordinates.
+#
+# Backend: pywinauto (UI Automation tree).
+# Risk:    moderate - opens a new window, no file or network side effects.
+
+title: "Calculator demo: 12 * 34 + 5"
+description: "Open Windows Calculator and evaluate 12 * 34 + 5 via UI Automation."
+require_backend: pywinauto
+notes:
+  - "Robust against window size / DPI / theme changes - selectors target AutomationId."
+  - "Verifies the result via OCR on the final screenshot."
+
+steps:
+  - name: open_calc
+    action: open_app
+    risk: moderate
+    params:
+      name: calc.exe
+
+  - name: wait_for_ui
+    action: sleep
+    params:
+      seconds: 1.5
+
+  - name: press_1
+    action: find_and_click
+    target: "title=Calculator,auto_id=num1Button"
+    retries: 3
+
+  - name: press_2
+    action: find_and_click
+    target: "title=Calculator,auto_id=num2Button"
+    retries: 3
+
+  - name: press_times
+    action: find_and_click
+    target: "title=Calculator,auto_id=multiplyButton"
+    retries: 3
+
+  - name: press_3
+    action: find_and_click
+    target: "title=Calculator,auto_id=num3Button"
+    retries: 3
+
+  - name: press_4
+    action: find_and_click
+    target: "title=Calculator,auto_id=num4Button"
+    retries: 3
+
+  - name: press_plus
+    action: find_and_click
+    target: "title=Calculator,auto_id=plusButton"
+    retries: 3
+
+  - name: press_5
+    action: find_and_click
+    target: "title=Calculator,auto_id=num5Button"
+    retries: 3
+
+  - name: press_equals
+    action: find_and_click
+    target: "title=Calculator,auto_id=equalButton"
+    retries: 3
+
+  - name: snapshot
+    action: screenshot
+    params:
+      caption: "calculator_final"
+
+  - name: verify_result
+    action: verify_text
+    params:
+      expected: "413"
+    retries: 2

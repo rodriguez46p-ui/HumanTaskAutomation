@@ -1,0 +1,32 @@
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+build/
+dist/
+.eggs/
+
+.venv/
+venv/
+env/
+.python-version
+
+# pytest / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Live artifacts. Keep the directories but not the contents.
+logs/*
+!logs/.gitkeep
+!logs/README.md
+screenshots/*
+!screenshots/.gitkeep
+!screenshots/README.md
+reports/*
+!reports/.gitkeep
+!reports/README.md
+
+# OS noise
+.DS_Store
+Thumbs.db

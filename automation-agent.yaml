@@ -1,0 +1,33 @@
+# Default configuration for automation-agent.
+#
+# Anything you do not specify falls back to the dataclass defaults in
+# automation_agent.config.Config - this file is purely a starting point.
+
+backend: null              # null = auto-detect best available
+
+planner: rule_based        # "rule_based" | "anthropic"
+
+logs_dir: logs
+screenshots_dir: screenshots
+reports_dir: reports
+
+dry_run: false
+allow_destructive: false
+snapshot_before: false
+snapshot_after: true
+
+# fnmatch globs. Empty allowlist == any.
+app_allowlist: []
+app_blocklist:
+  - "*mimikatz*"
+  - "*reg.exe*"
+  - "*format.com*"
+
+# Host fnmatch globs. Sensible defaults below; expand for production use.
+url_allowlist: []
+url_blocklist:
+  - "*.bank.*"
+  - "*login*"
+  - "*signin*"
+  - "*checkout*"
+  - "*pay*"
