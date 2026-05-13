@@ -66,7 +66,9 @@ class MockBackend(Backend):
         self.scripted_elements: dict[str, Element] = {}
         self.scripted_screenshots: list[bytes] = []
         self._screen = screen
-        self.fail_next: dict[str, Exception] = {}
+        # Per-method FIFO of pending failures so callers can pre-queue
+        # multiple consecutive failures (e.g. to test retry exhaustion).
+        self.fail_next: dict[str, list[Exception]] = {}
 
     @classmethod
     def is_available(cls) -> bool:
@@ -76,12 +78,21 @@ class MockBackend(Backend):
 
     def _record(self, method: str, *args: Any, **kwargs: Any) -> None:
         self.calls.append(MockCall(method, args, kwargs))
-        if method in self.fail_next:
-            raise self.fail_next.pop(method)
+        queue = self.fail_next.get(method)
+        if queue:
+            exc = queue.pop(0)
+            if not queue:
+                del self.fail_next[method]
+            raise exc
 
     def queue_failure(self, method: str, exc: Exception) -> None:
-        """Make the next call to ``method`` raise ``exc`` (used to test recovery)."""
-        self.fail_next[method] = exc
+        """Make the next call to ``method`` raise ``exc``.
+
+        Multiple queued failures fire in FIFO order, one per call. Useful for
+        testing retry exhaustion: queue N failures, set Step(retries=N), and
+        the executor will exhaust the queue and report failure.
+        """
+        self.fail_next.setdefault(method, []).append(exc)
 
     def queue_screenshot(self, png_bytes: bytes) -> None:
         self.scripted_screenshots.append(png_bytes)

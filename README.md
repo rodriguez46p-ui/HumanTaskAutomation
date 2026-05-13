@@ -69,6 +69,39 @@ Behind the scenes:
 
 ---
 
+## In action
+
+These are real outputs from this machine, captured by running the actual
+framework — not mockups.
+
+### Backend discovery
+
+`automation-agent inspect-backends` probes every registered backend's
+`is_available()`, lists which capabilities each one advertises, and picks a
+default for this host. The mock backend is always present; `powershell` is
+the active fallback here because the optional Python deps weren't installed.
+
+![automation-agent inspect-backends output](screenshots/01_inspect_backends.png)
+
+### Test suite
+
+The whole executor + planner + safety + audit + registry surface runs against
+the in-memory mock backend, so the suite finishes in under a second on any
+machine with no GUI required.
+
+![pytest output, 32 passed](screenshots/02_pytest_passes.png)
+
+### Dry-run plan
+
+`automation-agent dry-run` exits before dispatching anything but emits the
+fully resolved `Plan` — every step's risk level, required capabilities,
+selector, and retries — so a reviewer can validate what the agent intended
+*before* trusting it on a live machine.
+
+![dry-run plan JSON output](screenshots/03_dry_run_plan.png)
+
+---
+
 ## Install
 
 The core framework is small and depends on PyYAML only. Backends are opt-in:

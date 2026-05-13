@@ -23,6 +23,10 @@ logs/*
 screenshots/*
 !screenshots/.gitkeep
 !screenshots/README.md
+# Curated README screenshots checked into the repo.
+!screenshots/01_inspect_backends.png
+!screenshots/02_pytest_passes.png
+!screenshots/03_dry_run_plan.png
 reports/*
 !reports/.gitkeep
 !reports/README.md

@@ -117,7 +117,9 @@ class RuleBasedPlanner(Planner):
 
     name = "rule_based"
 
-    _OPEN_PAT = re.compile(r"^(?:please\s+)?open\s+(?P<target>[\w .+-]+?)\s*$", re.I)
+    # Matches "open <target>" where target is a URL, file path, or app name.
+    # Char class explicitly allows ':' '/' '\' so URLs and Windows paths work.
+    _OPEN_PAT = re.compile(r"^(?:please\s+)?open\s+(?P<target>[\w .+:/\\-]+?)\s*$", re.I)
     _SEARCH_PAT = re.compile(
         r"^search(?:\s+the\s+web)?\s+for\s+(?P<query>.+?)(?:\s+in\s+(?P<browser>chrome|firefox|edge))?\s*$",
         re.I,
