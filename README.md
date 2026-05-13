@@ -8,9 +8,9 @@ through a pluggable backend (Playwright, pywinauto, PyAutoGUI, PowerShell, or
 a mock), verifies each step, recovers from transient failures, and writes a
 full audit log plus a human-readable report.
 
-It is built as a portfolio work sample for a **Computer-Use Engineering
-/ Remote Desktop Automation** role — the goal is not a clever recorder but
-a small framework an engineering team could actually extend in production.
+It is designed to be the *small, extensible core* of a production RPA stack —
+explicit abstractions, real safety policy, and tests that run with no GUI —
+rather than a clever macro recorder.
 
 > ⚠️ **Use responsibly.** The framework refuses destructive operations,
 > known credential/payment URL patterns, and apps outside the allowlist by
@@ -302,10 +302,9 @@ Honest, documented:
 
 ---
 
-## Why this work sample fits the role
+## What this codebase demonstrates
 
-If you're reading this as a hiring manager, here is what I'd ask you to
-look for in the code:
+Concrete capabilities a reviewer can verify in the source:
 
 - **Real abstractions, not glue.** The `Backend` ABC, the `Plan/Step`
   dataclasses, the `Capability` enum, and the audit-log schema are all
